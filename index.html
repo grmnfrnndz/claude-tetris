@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tetris</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pause.css" />
 </head>
 <body>
   <div class="wrapper">
@@ -55,8 +56,33 @@
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
+    <div id="pause-menu" class="pause-menu hidden">
+      <div class="pause-box">
+        <p class="pause-title">PAUSA</p>
+        <button class="pause-item" data-action="resume" tabindex="-1">Reanudar</button>
+        <button class="pause-item" data-action="restart" tabindex="-1">Reiniciar</button>
+        <button class="pause-item" data-action="controls" tabindex="-1">Ver controles</button>
+        <ul id="pause-controls-list" class="pause-controls hidden">
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd> / <kbd>X</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Space</kbd> caída</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
+        </ul>
+        <div class="pause-item" data-action="level" role="group">
+          <span>Nivel inicial</span>
+          <span class="pause-level">
+            <button id="pause-level-dec" tabindex="-1" aria-label="Bajar nivel">&#9664;</button>
+            <span id="pause-level-value">1</span>
+            <button id="pause-level-inc" tabindex="-1" aria-label="Subir nivel">&#9654;</button>
+          </span>
+        </div>
+        <p class="pause-hint">↑↓ elegir · Enter/Espacio aceptar · ←→ nivel (se aplica al reiniciar)</p>
+      </div>
+    </div>
   </div>
 
+  <script src="pause.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
