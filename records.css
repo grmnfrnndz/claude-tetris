@@ -1,0 +1,70 @@
+/* Tabla de records. Colores como variables definidas en :root y body.light-mode. */
+:root {
+  --rec-accent: #ffd54f;
+  --rec-highlight-bg: rgba(255, 213, 79, 0.18);
+  --rec-start-bg: rgba(10, 10, 20, 0.92);
+  --rec-input-bg: #22223a;
+  --rec-danger: #e57373;
+}
+
+body.light-mode {
+  --rec-accent: #b07a00;
+  --rec-highlight-bg: rgba(200, 140, 0, 0.2);
+  --rec-start-bg: rgba(228, 228, 240, 0.95);
+  --rec-input-bg: #ffffff;
+  --rec-danger: #c62828;
+}
+
+.rec-start {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rec-start-bg);
+  backdrop-filter: blur(4px);
+  color: var(--text);
+}
+.rec-start.hidden, .rec-gameover.hidden { display: none; }
+
+.rec-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rec-title { margin: 0; letter-spacing: 6px; color: var(--rec-accent); }
+.rec-subtitle { margin: 4px 0 0; font-size: 12px; letter-spacing: 2px; color: var(--label); text-transform: uppercase; }
+
+.rec-gameover { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+.rec-table { border-collapse: collapse; font-size: 13px; min-width: 260px; }
+.rec-table th { color: var(--label); font-weight: normal; text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--border); }
+.rec-table td { padding: 3px 8px; }
+.rec-table tr.rec-highlight { background: var(--rec-highlight-bg); color: var(--rec-accent); font-weight: bold; }
+
+.rec-stats { display: flex; gap: 18px; font-size: 12px; color: var(--controls-text); }
+
+.rec-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rec-newrecord { width: 100%; margin: 0; text-align: center; color: var(--rec-accent); font-size: 13px; }
+.rec-input {
+  width: 120px;
+  padding: 6px 8px;
+  background: var(--rec-input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.rec-btn {
+  padding: 6px 14px;
+  background: var(--toggle-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.rec-btn:hover { border-color: var(--rec-accent); }
+.rec-btn-primary { color: var(--rec-accent); border-color: var(--rec-accent); }
+.rec-btn-danger { color: var(--rec-danger); }
+.rec-reset { display: flex; align-items: center; gap: 8px; }
+.rec-confirm-text { font-size: 12px; color: var(--rec-danger); }
