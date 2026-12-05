@@ -43,6 +43,7 @@ const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+let combo = 0, bestCombo = 0, started = false;
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -112,6 +113,7 @@ function clearLines() {
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
+  if (cleared) { combo++; bestCombo = Math.max(bestCombo, combo); } else { combo = 0; }
 }
 
 function ghostY() {
@@ -226,6 +228,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.onGameOver({ score, lines, combo: bestCombo });
 }
 
 function togglePause() {
@@ -266,6 +269,9 @@ function init() {
   level = getStartLevel();
   paused = false;
   gameOver = false;
+  combo = 0;
+  bestCombo = 0;
+  Records.hideGameOver();
   dropInterval = Math.max(100, 1000 - (level - 1) * 90);
   dropAccum = 0;
   lastTime = performance.now();
@@ -279,6 +285,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (!started || (e.target && e.target.tagName === 'INPUT')) return;
   if (e.code === 'KeyP' || e.code === 'Escape') { if (!e.repeat) togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -330,4 +337,4 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('tetris-theme', isLight ? 'light' : 'dark');
 });
 
-init();
+Records.showStart(() => { started = true; init(); });
