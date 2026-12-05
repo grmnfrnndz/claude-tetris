@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pause.css" />
   <link rel="stylesheet" href="records.css" />
+  <link rel="stylesheet" href="skins.css" />
 </head>
 <body>
   <div class="wrapper">
@@ -14,6 +15,15 @@
       <span class="toggle-icon">&#9790;</span>
       <span class="toggle-label">LIGHT</span>
     </button>
+    <div id="skin-picker" class="skin-picker">
+      <label for="skin-select">SKIN</label>
+      <select id="skin-select">
+        <option value="retro">Retro</option>
+        <option value="neon">Neon</option>
+        <option value="pastel">Pastel</option>
+        <option value="pixel">Pixel</option>
+      </select>
+    </div>
     <h1 class="game-title">TETRIS</h1>
     <div class="game-container">
       <canvas id="board" width="300" height="600"></canvas>
@@ -85,6 +95,7 @@
 
   <script src="pause.js"></script>
   <script src="records.js"></script>
+  <script src="skins.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
